@@ -101,4 +101,22 @@ describe('OptionsExtractor', () => {
 
 		expect(new OptionsExtractor(config).extract().newNoteQuickAddChoice).toBe('Add game');
 	});
+
+	it('keeps QuickAdd and manual ordering enabled in the same view', () => {
+		const config = createConfig({
+			newNoteQuickAddChoice: ['Add game'],
+			orderProperty: 'note.rank',
+		});
+
+		expect(new OptionsExtractor(config).extract()).toMatchObject({
+			newNoteQuickAddChoice: 'Add game',
+			orderProperty: 'note.rank',
+		});
+	});
+
+	it('reads the order property, unset by default', () => {
+		expect(new OptionsExtractor(createConfig()).extract().orderProperty).toBeNull();
+		const config = createConfig({ [BoardOptionKeys.ORDER_PROPERTY]: 'note.order' });
+		expect(new OptionsExtractor(config).extract().orderProperty).toBe('note.order');
+	});
 });

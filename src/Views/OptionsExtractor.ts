@@ -24,6 +24,7 @@ export const BoardOptionKeys = {
 	NEW_NOTE_TEMPLATE: 'newNoteTemplate',
 	NEW_NOTE_OPEN: 'newNoteOpen',
 	NEW_NOTE_QUICKADD_CHOICE: 'newNoteQuickAddChoice',
+	ORDER_PROPERTY: 'orderProperty',
 
 	// Icon mapping
 	ICON_MAPPING: 'iconMapping',
@@ -56,6 +57,8 @@ export interface BoardOptions {
 	newNoteTemplate?: string;
 	newNoteOpen?: boolean;
 	newNoteQuickAddChoice?: string;
+	// Numeric note property that orders cards within a cell, set by dragging
+	orderProperty?: BasesPropertyId | null;
 
 	// Icon mapping: property value → lucide icon name
 	iconMapping?: Record<string, string>;
@@ -185,6 +188,7 @@ export class OptionsExtractor {
 		options.newNoteQuickAddChoice =
 			readStringArray(this.config.get(BoardOptionKeys.NEW_NOTE_QUICKADD_CHOICE))[0]?.trim() ??
 			'';
+		options.orderProperty = readPropertyId(this.config.get(BoardOptionKeys.ORDER_PROPERTY));
 
 		options.iconMapping = parseLabels(
 			readStringArray(this.config.get(BoardOptionKeys.ICON_MAPPING)),

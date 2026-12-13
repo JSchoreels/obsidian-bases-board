@@ -1,6 +1,6 @@
 # Bases Board — personal fork
 
-Personal distribution of [Bases Board](https://github.com/flowing-abyss/obsidian-bases-board), with QuickAdd note creation and card deletion.
+Personal distribution of [Bases Board](https://github.com/flowing-abyss/obsidian-bases-board), with QuickAdd note creation, manual card ordering, and card deletion.
 
 <p align="center">
   <img src="assets/board-dark.png" alt="A research board in the dark theme, with experiments grouped by stage into columns and by area into rows" width="49%">
@@ -56,6 +56,19 @@ blocks, including files added later through sync.
 Board hides the native Group menu unless native grouping is already configured for
 that view, so existing group filters remain accessible. When a view has native
 `groupBy`, its `groupOrder` stays a native filter; set **Column order** separately.
+
+## Manual order
+
+Set **Order property** to a numeric note property, such as `order`, then sort the view
+by that property, ascending, to arrange cards by dragging them. Further sort keys break
+ties, and cards without a value come last. Group and sub-group keys may come first.
+With any other sort, dragging only changes a card's column and row, as usual.
+
+Dropping a card numbers its cell 1, 2, 3 and so on, and moving a card to another cell
+also renumbers the cell it left. Only notes whose number changes are written. The
+first drop in a cell numbers all of its cards, so a long cell can update many notes.
+A drop is cancelled, without changing any note, when a card in those cells holds a
+non-numeric value, including a number stored as text.
 
 ## New notes
 

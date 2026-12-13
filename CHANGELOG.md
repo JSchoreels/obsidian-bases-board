@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### User facing changes
+
+- Drag cards to reorder them in the same board where you create notes with QuickAdd. Set **Order property** to a numeric note property and sort by it in ascending order.
+- The first drop numbers the cards in the affected cells. If the order property contains text, the board cancels the drop to protect the existing values.
+
+### Technical details
+
+- Integrates manual ordering from [Bases Board 1.3.0](https://github.com/flowing-abyss/obsidian-bases-board/pull/6) while retaining the fork's QuickAdd choice and `bases-board-jisko` plugin ID.
+
 ## 1.2.1-jisko.1
 
 ### User facing changes
